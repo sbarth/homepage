@@ -10,7 +10,8 @@ Personal homepage of Stefan Barth (software developer, 20+ years, Java / Android
 - Shows who Stefan is, his apps, his photography and how to reach him. **No blog.**
 - Hosts the **support pages of his apps**. Their URLs are entered in App Store Connect.
 - Two languages: **English** (default, at `/`) and **German** (at `/de/`).
-- Replaces the old static site in the repo `sbarth/homepage` (served at `stefanbarth.eu`).
+- Lives in the repo `sbarth/homepage` (local clone `~/workspace/Personal/homepage`), served at `stefanbarth.eu`.
+  Live since 2026-12-15; it replaced an old hand-written static site (still in the git history).
 
 ## Stack
 
@@ -213,17 +214,11 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
 
 ## Open points
 
-- Parlito gets a visual refresh before the site goes live (Stefan, 2026-12-15). Afterwards refresh its support
+- Parlito is getting a visual refresh (Stefan, 2026-12-15). Once it is in the App Store, refresh its support
   page with the `add-app` skill: new screenshots (English ones too, today they are German only) and check the
   texts against the new app (Premium filter, learning methods, word count; daily reminder in the settings).
-- After go-live: switch the privacy policy URLs in App Store Connect from `sbarth/docs` to `/privacy.html#<slug>`.
-- Migration into `sbarth/homepage` (main branch: `main`, local clone `~/workspace/Personal/homepage`):
-  1. Done 2026-12-15: this code replaces the old static site on the branch `relaunch` (old files removed;
-     the old site's uncommitted local changes are kept in `git stash` there).
-  2. *Settings → Pages → Source* → **GitHub Actions**. Check that *Custom domain* is still `stefanbarth.eu`
-     and *Enforce HTTPS* is on (with Actions, GitHub ignores `public/CNAME`; the setting counts).
-  3. Merge into `main` (the old site stays online until then); the workflow deploys in 1–2 minutes.
-  4. Check `/`, `/support-lefty.html`, `/support-parlito.html` live.
+- After go-live (Stefan): add the domain to Google Search Console and submit the sitemap; in App Store Connect
+  switch the privacy policy URLs (see above); then `sbarth/docs` can go.
 
 ## Decision log
 
@@ -248,3 +243,4 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
 - 2026-12-15: Privacy policy as a page on the site (website + one section per app from the app YAML) instead of
   plain text files on GitHub. The "Photos" nav link is now decided in `Base.astro` for every page.
 - 2026-12-15: Imprint page with Stefan's address, `noindex` and not in the sitemap, so it doesn't show up in search.
+- 2026-12-15: Went live. The old static site was removed from `sbarth/homepage`, Pages now deploys via GitHub Actions.
