@@ -214,9 +214,10 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
 
 ## Open points
 
-- Parlito is getting a visual refresh (Stefan, 2026-12-15). Once it is in the App Store, refresh its support
-  page with the `add-app` skill: new screenshots (English ones too, today they are German only) and check the
-  texts against the new app (Premium filter, learning methods, word count; daily reminder in the settings).
+- Parlito 1.3.0 (visual refresh): screenshots on the site updated 2026-12-15, in English and German, made with the
+  app's own script (`alexandria/VocabularyTrainer2/fastlane/take_screenshots.sh`, copy with `LOCALES` en + de and
+  `SCREENS="quiz vocabulary vocabularyFilter"`). Still to check once 1.3.0 is in the App Store: the texts against the
+  new app (Premium filter, learning methods; daily reminder in the settings).
 - After go-live (Stefan): add the domain to Google Search Console and submit the sitemap; in App Store Connect
   switch the privacy policy URLs (see above); then `sbarth/docs` can go.
 

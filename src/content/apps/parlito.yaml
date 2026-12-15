@@ -1,6 +1,6 @@
 # Texts: from the App Store description and the app's Localizable.xcstrings (alexandria repo).
 # Level sources and revised translations: from Stefan and LicenseView.swift (2026-12-15).
-# Screenshots: taken from the App Store listing. Only German ones exist, so both languages use them.
+# Screenshots: version 1.3.0, taken with the app's own script (alexandria, fastlane/take_screenshots.sh) in en and de.
 # supportStatus: live since 2026-12-15 (texts approved by Stefan).
 name: Parlito
 order: 1
@@ -8,19 +8,19 @@ icon: ../../assets/apps/parlito/icon.webp
 color: "#B59A72"
 screenshots:
   en:
-    - src: ../../assets/apps/parlito/screenshots/01-vocabulary.png
-      alt: Parlito vocabulary list with English words, word types and levels A1 to C2
-    - src: ../../assets/apps/parlito/screenshots/02-quiz-card.png
-      alt: Parlito quiz card with the English word “education”
-    - src: ../../assets/apps/parlito/screenshots/03-quiz-correct.png
-      alt: Parlito quiz card swiped as known, marked with a green check
+    - src: ../../assets/apps/parlito/screenshots/en/01-quiz.png
+      alt: Parlito quiz with a flashcard showing the German word “der Rückgang”, level B1
+    - src: ../../assets/apps/parlito/screenshots/en/02-vocabulary.png
+      alt: Parlito vocabulary list with English words, word types and levels
+    - src: ../../assets/apps/parlito/screenshots/en/03-filter.png
+      alt: Parlito filter for language level A1 to C2, word type, favorites and success rate
   de:
-    - src: ../../assets/apps/parlito/screenshots/01-vocabulary.png
-      alt: Parlito-Vokabelliste mit englischen Wörtern, Wortarten und Niveaus A1 bis C2
-    - src: ../../assets/apps/parlito/screenshots/02-quiz-card.png
-      alt: Parlito-Lernkarte mit dem englischen Wort „education“
-    - src: ../../assets/apps/parlito/screenshots/03-quiz-correct.png
-      alt: Parlito-Lernkarte als gewusst weggewischt, mit grünem Haken
+    - src: ../../assets/apps/parlito/screenshots/de/01-quiz.png
+      alt: Parlito-Quiz mit einer Lernkarte zum Wort „die Zeitung“, Niveau A1
+    - src: ../../assets/apps/parlito/screenshots/de/02-vocabulary.png
+      alt: Parlito-Vokabelliste mit englischen Wörtern, Wortarten und Sprachniveaus
+    - src: ../../assets/apps/parlito/screenshots/de/03-filter.png
+      alt: Parlito-Filter nach Sprachniveau A1 bis C2, Wortart, Favoriten und Erfolgsrate
 category: EducationalApplication
 free: true
 appStoreUrl: https://apps.apple.com/us/app/parlito/id6627338671
