@@ -1,0 +1,114 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import profile from '../assets/profile.webp';
+import { site } from '../site';
+import { defaultLang, switchLangPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Preview image for links shared in messengers / social media. Default: portrait. */
+  image?: ImageMetadata;
+  /** schema.org structured data (JSON-LD) for search engines. */
+  jsonLd?: Record<string, unknown>[];
+  /** Keep the page out of search results (e.g. 404). */
+  noindex?: boolean;
+}
+
+const { lang, title, description, image = profile, jsonLd = [], noindex = false } = Astro.props;
+// the "Photos" nav link appears on every page as soon as there are photos
+const showPhotos = (await getCollection('photos')).length > 0;
+const canonical = new URL(Astro.url.pathname, site.url);
+const otherLang: Lang = lang === 'en' ? 'de' : 'en';
+const alternate = new URL(switchLangPath(lang, Astro.url.pathname), site.url);
+const xDefault = lang === defaultLang ? canonical : alternate;
+const ogImage = await getImage({ src: image, width: 600, format: 'png' });
+const ogImageUrl = new URL(ogImage.src, site.url);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.themeColor} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={otherLang} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <script is:inline define:vars={{ lightColor: site.themeColorLight }}>
+      // runs before the first paint: JS flag + the visitor's saved theme (dark is the default)
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', lightColor);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <Nav lang={lang} showPhotos={showPhotos} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      // Scroll reveal: elements with .reveal fade in once they enter the viewport.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Dark/light toggle in the nav. Only the choice is stored (localStorage), nothing else.
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const sync = () => toggle?.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+      sync();
+      toggle?.addEventListener('click', () => {
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        try {
+          localStorage.setItem('theme', light ? 'light' : 'dark');
+        } catch {}
+        const color = light ? toggle?.dataset.light : toggle?.dataset.dark;
+        if (color) meta?.setAttribute('content', color);
+        sync();
+      });
+    </script>
+  </body>
+</html>

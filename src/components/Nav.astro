@@ -1,0 +1,37 @@
+---
+import { localePath, switchLangPath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  showPhotos: boolean;
+}
+
+const { lang, showPhotos } = Astro.props;
+const t = useTranslations(lang);
+const home = localePath(lang, '/');
+---
+
+<header class="nav">
+  <nav class="container nav-inner glass" aria-label="Main">
+    <a class="nav-brand" href={home}>{site.name}</a>
+    <ul class="nav-links">
+      <li class="nav-optional"><a href={`${home}#apps`}>{t('nav.apps')}</a></li>
+      <li class="nav-optional"><a href={`${home}#about`}>{t('nav.about')}</a></li>
+      {showPhotos && <li class="nav-optional"><a href={localePath(lang, '/photos.html')}>{t('nav.photos')}</a></li>}
+      <li class="nav-optional"><a href={`${home}#contact`}>{t('nav.contact')}</a></li>
+      <li>
+        <a href={switchLangPath(lang, Astro.url.pathname)} hreflang={lang === 'en' ? 'de' : 'en'} lang={lang === 'en' ? 'de' : 'en'}>
+          {lang === 'en' ? 'DE' : 'EN'}
+        </a>
+      </li>
+      <li>
+        <button class="theme-toggle" type="button" aria-label={t('nav.theme')} aria-pressed="false" data-theme-toggle data-dark={site.themeColor} data-light={site.themeColorLight}>
+          <Icon name="sun" class="icon-sun" />
+          <Icon name="moon" class="icon-moon" />
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>

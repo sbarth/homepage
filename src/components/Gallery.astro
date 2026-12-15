@@ -1,0 +1,77 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  photos: CollectionEntry<'photos'>[];
+}
+
+const { lang, photos } = Astro.props;
+const t = useTranslations(lang);
+
+// Large version for the lightbox, generated at build time.
+const items = await Promise.all(
+  photos.map(async (photo) => ({
+    photo,
+    full: await getImage({ src: photo.data.image, width: Math.min(2400, photo.data.image.width), format: 'webp' }),
+  })),
+);
+---
+
+{
+  items.length === 0 ? (
+    <div class="gallery-empty">
+      <span aria-hidden="true">📷</span>
+      {t('photos.empty')}
+    </div>
+  ) : (
+    <div class="gallery">
+      {items.map(({ photo, full }) => {
+        const caption = [photo.data.title[lang], photo.data.location?.[lang]].filter(Boolean).join(' · ');
+        return (
+          <button class="gallery-item" type="button" data-full={full.src} data-caption={caption}>
+            <figure>
+              <Image
+                src={photo.data.image}
+                alt={photo.data.title[lang]}
+                widths={[400, 800, 1200]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 360px"
+                loading="lazy"
+              />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          </button>
+        );
+      })}
+    </div>
+  )
+}
+
+<dialog class="lightbox" aria-label={t('photos.title')}>
+  <button class="lightbox-close" type="button" aria-label={t('photos.close')}>×</button>
+  <img alt="" />
+  <p></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  if (dialog) {
+    const img = dialog.querySelector('img')!;
+    const text = dialog.querySelector('p')!;
+    document.querySelectorAll<HTMLButtonElement>('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        img.src = item.dataset.full ?? '';
+        img.alt = item.dataset.caption ?? '';
+        text.textContent = item.dataset.caption ?? '';
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
+    // Click on the dark backdrop closes the lightbox.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

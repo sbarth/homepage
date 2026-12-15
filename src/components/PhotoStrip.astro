@@ -1,0 +1,39 @@
+---
+/** Horizontal, swipeable strip of photos. Each photo links to the full gallery. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  photos: CollectionEntry<'photos'>[];
+}
+
+const { lang, photos } = Astro.props;
+const t = useTranslations(lang);
+const gallery = localePath(lang, '/photos.html');
+---
+
+<div class="photo-strip-wrap">
+  <div class="container photo-strip-head">
+    <h3>{t('photos.title')}</h3>
+    <a class="link-more" href={gallery}>{t('photos.all')}</a>
+  </div>
+  <ul class="photo-strip" aria-label={t('photos.title')}>
+    {
+      photos.map((photo) => (
+        <li>
+          <a href={gallery}>
+            <Image
+              src={photo.data.image}
+              alt={photo.data.title[lang]}
+              height={360}
+              densities={[1, 2]}
+              loading="lazy"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

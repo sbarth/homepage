@@ -1,0 +1,133 @@
+# Texts: from the App Store description and the app's Localizable.xcstrings (alexandria repo).
+# Level sources and revised translations: from Stefan and LicenseView.swift (2026-12-15).
+# Screenshots: taken from the App Store listing. Only German ones exist, so both languages use them.
+# supportStatus: live since 2026-12-15 (texts approved by Stefan).
+name: Parlito
+order: 1
+icon: ../../assets/apps/parlito/icon.webp
+color: "#B59A72"
+screenshots:
+  en:
+    - src: ../../assets/apps/parlito/screenshots/01-vocabulary.png
+      alt: Parlito vocabulary list with English words, word types and levels A1 to C2
+    - src: ../../assets/apps/parlito/screenshots/02-quiz-card.png
+      alt: Parlito quiz card with the English word “education”
+    - src: ../../assets/apps/parlito/screenshots/03-quiz-correct.png
+      alt: Parlito quiz card swiped as known, marked with a green check
+  de:
+    - src: ../../assets/apps/parlito/screenshots/01-vocabulary.png
+      alt: Parlito-Vokabelliste mit englischen Wörtern, Wortarten und Niveaus A1 bis C2
+    - src: ../../assets/apps/parlito/screenshots/02-quiz-card.png
+      alt: Parlito-Lernkarte mit dem englischen Wort „education“
+    - src: ../../assets/apps/parlito/screenshots/03-quiz-correct.png
+      alt: Parlito-Lernkarte als gewusst weggewischt, mit grünem Haken
+category: EducationalApplication
+free: true
+appStoreUrl: https://apps.apple.com/us/app/parlito/id6627338671
+platforms: [iOS]
+supportEmail: stefanbarth1984@gmail.com
+supportStatus: live
+
+en:
+  seo:
+    title: Parlito – English Vocabulary App for iPhone | Support & FAQ
+    description: Parlito is a free English vocabulary app for iPhone. Learn the most common English words with flashcards, sorted by level A1–C2. Help, FAQ and contact.
+  summary: English vocabulary app with the most common words, learned with simple flashcards.
+  tagline: Learn the English words you really need.
+  intro:
+    - Parlito is an English vocabulary app for everyone who wants to learn the words that matter most. It is based on the Pareto principle – with 20 % of the effort you get 80 % of the result. So instead of learning everything, you focus on the most common English words, with German translations and sorted by level.
+    - You learn with simple flashcards. Tap a card to see the translation and swipe to tell Parlito whether you knew the word. No typing – just you and the words.
+  features:
+    - Over 2,500 of the most common English words with German translations
+    - Language levels A1 to C2 and the word type for every word
+    - Flashcard quiz – tap to flip, swipe right or left
+    - Words you don’t know yet come up more often
+    - Search, favorites and your own words
+    - Daily reminder at a time you choose
+  notFor:
+    intro: Parlito is not a complete language course. It focuses on one thing – building your English vocabulary.
+    items:
+      - No grammar lessons
+      - No typing exercises
+      - Only English words with German translations, no other languages
+  privacy:
+    - Parlito does not collect any personal data. Your vocabulary, your favourites and your learning progress are stored only on your iPhone.
+    - There is no account, no server, no analytics and no advertising. The app does not send anything over the internet.
+    - The daily reminder is a notification that your iPhone schedules itself; no data is sent for it. Downloads and the purchase of "Parlito Premium" are handled by Apple – I don't receive any payment data. Apple's privacy policy applies to them.
+  faq:
+    - q: Is Parlito a free English vocabulary app?
+      a: Yes, you can download Parlito for free and learn all words with the quiz. With the optional one-time purchase “Parlito Premium” you unlock the filter and all future premium features – and support the further development of the app.
+    - q: Which English words should I learn first?
+      a: The most common ones – they appear in almost every conversation. Parlito contains over 2,500 of the most common English words and shows the language level (A1 to C2) for each of them, so you can start with the basics and work your way up.
+    - q: How many English words do I need to know?
+      a: Fewer than you might think. A few thousand of the most common words cover most everyday conversations. That’s exactly the vocabulary Parlito focuses on.
+    - q: Where do the language levels come from?
+      a: The levels A1 to B2 come from the CEFR-J Wordlist by Tokyo University of Foreign Studies, C1 and C2 from the Octanove Vocabulary Profile. You find the sources in the app under “More” → “Licences”.
+    - q: How good are the German translations?
+      a: They have been completely revised. The main meaning comes first, and words with several meanings get more than one translation. Nouns have the correct article, and reflexive verbs are shown as such.
+    - q: What is the Pareto principle in vocabulary learning?
+      a: The Pareto principle says that you can do 80 % of the work with only 20 % of the effort. Applied to vocabulary, a small set of very common words gets you surprisingly far – so Parlito focuses on them instead of rare words.
+    - q: How does the quiz work?
+      a: Open “Quiz” and tap the card to flip it and see the translation. If you knew the word, swipe right – it will appear less often. If you didn’t, swipe left – it will come up more often.
+    - q: Can I add my own words?
+      a: Yes. You can add your own vocabulary and edit existing words. In the vocabulary list, swipe on a word to edit or delete it.
+    - q: Can I practice only certain words?
+      a: Yes, with the filter from “Parlito Premium” you can focus on words by language level, word type, success rate or your favorites. Mark a word with “Mark as Favorite” to find it again quickly.
+    - q: Can Parlito remind me to practice?
+      a: Yes. Turn on the “Daily Reminder” and choose a time. Parlito will then remind you once a day – only if you allow notifications for the app.
+    - q: How can I get help?
+      a: If you need help with Parlito, please send a mail to stefanbarth1984@gmail.com
+    - q: How can I support Parlito?
+      a: Share the app with your friends, rate it in the App Store (“Rate Parlito” in the app) or send me your feedback. “Parlito Premium” also supports the further development.
+
+de:
+  seo:
+    title: Parlito – Englisch-Vokabeln lernen fürs iPhone | Hilfe & FAQ
+    description: Mit Parlito kostenlos Englisch-Vokabeln lernen auf dem iPhone – die wichtigsten Wörter mit Karteikarten, sortiert nach Niveau A1 bis C2. Hilfe & FAQ.
+  summary: Englisch-Vokabeln lernen mit den wichtigsten Wörtern – ganz einfach mit Karteikarten.
+  tagline: Lerne die englischen Wörter, die du wirklich brauchst.
+  intro:
+    - Mit Parlito kannst du ganz einfach englische Vokabeln lernen – und zwar genau die, die am meisten zählen. Die App basiert auf dem Pareto-Prinzip – mit 20 % Aufwand erreichst du 80 % des Ergebnisses. Statt alles zu lernen, konzentrierst du dich auf den englischen Grundwortschatz, mit deutscher Übersetzung und sortiert nach Sprachniveau.
+    - Du lernst mit einfachen Karteikarten. Tippe auf eine Karte, um die Übersetzung zu sehen, und wische, um Parlito zu sagen, ob du das Wort wusstest. Kein Eintippen – nur du und die Vokabeln.
+  features:
+    - Über 2.500 der wichtigsten englischen Wörter mit deutscher Übersetzung
+    - Sprachniveau A1 bis C2 und Wortart zu jedem Wort
+    - Vokabeltrainer mit Karteikarten – tippen zum Umdrehen, nach rechts oder links wischen
+    - Wörter, die du noch nicht kannst, kommen öfter dran
+    - Suche, Favoriten und eigene Vokabeln
+    - Tägliche Erinnerung zu einer Uhrzeit deiner Wahl
+  notFor:
+    intro: Parlito ist kein kompletter Sprachkurs. Die App konzentriert sich auf eine Sache – deinen englischen Wortschatz.
+    items:
+      - Keine Grammatik-Lektionen
+      - Keine Eintipp-Übungen
+      - Nur englische Wörter mit deutscher Übersetzung, keine anderen Sprachen
+  privacy:
+    - Parlito sammelt keine persönlichen Daten. Deine Vokabeln, deine Favoriten und dein Lernfortschritt werden nur auf deinem iPhone gespeichert.
+    - Es gibt kein Konto, keinen Server, keine Analyse und keine Werbung. Die App schickt nichts über das Internet.
+    - Die tägliche Erinnerung ist eine Mitteilung, die dein iPhone selbst plant; dafür werden keine Daten verschickt. Download und Kauf von „Parlito Premium“ wickelt Apple ab – ich erhalte keine Zahlungsdaten. Dafür gilt Apples Datenschutzerklärung.
+  faq:
+    - q: Kann ich mit Parlito kostenlos Englisch-Vokabeln lernen?
+      a: Ja, du kannst Parlito kostenlos laden und alle Wörter mit dem Quiz lernen. Mit dem optionalen Einmalkauf „Parlito Premium“ schaltest du den Filter und alle künftigen Premium-Funktionen frei – und unterstützt die Weiterentwicklung der App.
+    - q: Welche englischen Vokabeln sollte ich zuerst lernen?
+      a: Die häufigsten – sie kommen in fast jedem Gespräch vor. Parlito enthält über 2.500 der wichtigsten englischen Wörter und zeigt zu jedem das Sprachniveau (A1 bis C2). So startest du mit den Grundlagen und arbeitest dich nach oben.
+    - q: Wie viele englische Wörter braucht man?
+      a: Weniger, als du denkst. Ein paar tausend der häufigsten Wörter decken die meisten Alltagsgespräche ab. Genau auf diesen Grundwortschatz konzentriert sich Parlito.
+    - q: Woher kommen die Sprachniveaus?
+      a: Die Niveaus A1 bis B2 stammen aus der CEFR-J Wordlist der Tokyo University of Foreign Studies, C1 und C2 aus dem Octanove Vocabulary Profile. Die Quellen findest du in der App unter „Mehr“ → „Lizenzen“.
+    - q: Wie gut sind die deutschen Übersetzungen?
+      a: Sie wurden komplett überarbeitet. Die Hauptbedeutung steht zuerst, und Wörter mit mehreren Bedeutungen haben mehrere Übersetzungen. Nomen haben den richtigen Artikel, und reflexive Verben sind als solche angegeben.
+    - q: Was ist das Pareto-Prinzip beim Vokabellernen?
+      a: Das Pareto-Prinzip besagt, dass man mit 20 % Aufwand 80 % der Arbeit erledigt. Beim Vokabellernen heißt das – wenige, sehr häufige Wörter bringen dich erstaunlich weit. Deshalb konzentriert sich Parlito auf sie statt auf seltene Wörter.
+    - q: Wie funktioniert das Quiz?
+      a: Öffne „Quiz“ und tippe auf die Karte, um sie umzudrehen und die Übersetzung zu sehen. Wusstest du das Wort, wische nach rechts – es kommt dann seltener. Wusstest du es nicht, wische nach links – dann kommt es öfter dran.
+    - q: Kann ich eigene Vokabeln hinzufügen?
+      a: Ja. Du kannst eigene Vokabeln hinzufügen und bestehende bearbeiten. In der Vokabelliste wischst du auf einem Wort, um es zu bearbeiten oder zu löschen.
+    - q: Kann ich nur bestimmte Wörter üben?
+      a: Ja, mit dem Filter aus „Parlito Premium“ konzentrierst du dich auf Wörter nach Sprachniveau, Wortfamilie, Erfolgsrate oder deinen Favoriten. Mit „Als Favorit markieren“ findest du ein Wort schnell wieder.
+    - q: Kann mich Parlito ans Lernen erinnern?
+      a: Ja. Aktiviere die „Tägliche Erinnerung“ und wähle eine Uhrzeit. Parlito erinnert dich dann einmal am Tag – sofern du Benachrichtigungen für die App erlaubst.
+    - q: Wie bekomme ich Hilfe?
+      a: Wenn du Hilfe zu Parlito brauchst, schreib einfach eine Mail an stefanbarth1984@gmail.com
+    - q: Wie kann ich Parlito unterstützen?
+      a: Empfiehl die App weiter, bewerte sie im App Store („Bewerte Parlito“ in der App) oder schick mir dein Feedback. Auch „Parlito Premium“ unterstützt die Weiterentwicklung.

@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AppBlock from './AppBlock.astro';
+import PhotoStrip from './PhotoStrip.astro';
+import Icon from './Icon.astro';
+import profile from '../assets/profile.webp';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { heroPhoto, heroPhotoAlt, heroPhotoCaption, site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+const photos = (await getCollection('photos')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = photos.filter((p) => p.data.featured).slice(0, 8);
+const strip = featured.length > 0 ? featured : photos.slice(0, 8);
+
+const skills = [
+  { name: 'Java', text: t('experience.java') },
+  { name: 'Android', text: t('experience.android') },
+  { name: 'iOS', text: t('experience.ios') },
+  { name: 'Flutter', text: t('experience.flutter') },
+];
+---
+
+<Base lang={lang} title={t('meta.title')} description={t('meta.description')}>
+  <section class="hero">
+    <div class="container">
+      {/* big photo with the greeting on a glass card on top of it */}
+      <div class="hero-stage">
+        <figure class="hero-photo">
+          <Image
+          src={heroPhoto}
+          alt={heroPhotoAlt[lang]}
+          widths={[800, 1400, 2240]}
+          sizes="(max-width: 1160px) calc(100vw - 40px), 1120px"
+          loading="eager"
+          fetchpriority="high"
+          />
+        </figure>
+        <div class="hero-card glass">
+          <h1>{t('hero.greeting')}</h1>
+          <p class="hero-lead">{t('hero.lead')}</p>
+          <div class="actions">
+            <a class="btn" href="#apps">{t('hero.cta')}</a>
+            <a class="link-more" href="#about">{t('hero.more')}</a>
+          </div>
+        </div>
+      </div>
+      {heroPhotoCaption[lang] && <p class="hero-caption">{heroPhotoCaption[lang]}</p>}
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{t('apps.eyebrow')}</span>
+        <h2>{t('apps.title')}</h2>
+        <p>{t('apps.lead')}</p>
+      </div>
+      <div class="app-list">
+        {apps.map((app) => <AppBlock lang={lang} app={app} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-glow" id="about">
+    <div class="container about">
+      <div class="about-photo reveal">
+        <Image src={profile} alt={t('about.photoAlt')} width={600} height={600} />
+      </div>
+      <div class="about-text glass reveal">
+        <span class="eyebrow">{t('about.eyebrow')}</span>
+        <h2>{t('about.title')}</h2>
+        <p>{t('about.p1')}</p>
+        <p>{t('about.p2')}</p>
+        <ul class="skills">
+          {
+            skills.map((s) => (
+              <li>
+                <strong>{s.name}</strong>
+                <span>{s.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    {photos.length > 0 && <PhotoStrip lang={lang} photos={strip} />}
+  </section>
+
+  <section class="section section-glow section-glow--warm" id="contact">
+    <div class="narrow contact glass reveal">
+      <h2>{t('contact.title')}</h2>
+      <p>{t('contact.lead')}</p>
+      <div class="actions">
+        <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" />{t('contact.mail')}</a>
+      </div>
+      <div class="social">
+        <a href={site.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={site.socials.xing} target="_blank" rel="noopener noreferrer">XING</a>
+      </div>
+    </div>
+  </section>
+</Base>

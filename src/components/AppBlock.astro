@@ -1,0 +1,71 @@
+---
+/**
+ * One app on the home page, in the style of an Apple product page.
+ * With screenshots: text and phones side by side (alternating sides via CSS).
+ * Without screenshots: centered block.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  app: CollectionEntry<'apps'>;
+}
+
+const { lang, app } = Astro.props;
+const t = useTranslations(lang);
+const d = app.data;
+const shots = d.screenshots?.[lang].slice(0, 2) ?? [];
+---
+
+{/* the stage paints soft areas in the app's colour behind the glass block */}
+<div class="app-stage reveal" style={`--app-color: ${d.color}`}>
+<article
+  class:list={['app-block', 'glass', { 'app-block--split': shots.length > 0 }]}
+  id={app.id}
+>
+  <div class="app-text">
+    <Image class="app-icon" src={d.icon} alt={`${t('apps.iconAlt')} ${d.name}`} width={280} height={280} />
+    <h3>{d.name}</h3>
+    {d.subtitle && <p class="app-subtitle">{d.subtitle}</p>}
+    <p class="app-summary">{d[lang].summary}</p>
+    <div class="actions">
+      {
+        d.appStoreUrl && (
+          <a class="btn" href={d.appStoreUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="apple" />
+            {t('apps.appStore')}
+          </a>
+        )
+      }
+      {
+        d.playStoreUrl && (
+          <a class="btn" href={d.playStoreUrl} target="_blank" rel="noopener noreferrer">
+            {t('apps.playStore')}
+          </a>
+        )
+      }
+      {
+        d.supportStatus === 'live' && (
+          <a class="link-more" href={localePath(lang, `/support-${app.id}.html`)}>
+            {t('apps.support')}
+          </a>
+        )
+      }
+    </div>
+    <p class="app-meta">{d.platforms.join(' · ')}</p>
+  </div>
+  {
+    shots.length > 0 && (
+      <div class="phones">
+        {shots.map((shot) => (
+          <Phone src={shot.src} alt={shot.alt} width={220} />
+        ))}
+      </div>
+    )
+  }
+</article>
+</div>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const photos = (await getCollection('photos')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base lang={lang} title={`${t('photos.title')} | Stefan Barth`} description={t('photos.lead')} noindex={photos.length === 0}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1 style="font-size: clamp(2.8rem, 7vw, 4.5rem)">{t('photos.title')}</h1>
+        <p>{t('photos.lead')}</p>
+      </div>
+      <Gallery lang={lang} photos={photos} />
+    </div>
+  </section>
+</Base>

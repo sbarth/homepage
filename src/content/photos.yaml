@@ -1,0 +1,120 @@
+# Photos for the gallery (/photos.html and /de/photos.html).
+# 1. Put the image into src/assets/photos/ – long edge max. 3000 px, WITHOUT metadata (no GPS!):
+#    the files are in the public repo. Astro creates the optimized sizes for the website.
+# 2. Add an entry below. Newest photos are shown first.
+#    featured: true = also in the photo strip on the home page (max. 8).
+#    location: rough place only (town / region), never an exact address.
+#
+# - id: sunset-lake            # unique, lowercase, no spaces
+#   image: ../assets/photos/sunset-lake.jpg
+#   title: { en: Sunset at the lake, de: Sonnenuntergang am See }
+#   location: { en: Lake Constance, de: Bodensee }   # optional
+#   date: 2026-08-14
+#   featured: true             # optional
+
+# ---- Mittenwald, November 2025 ----
+- id: ferchensee
+  image: ../assets/photos/ferchensee.jpg
+  title: { en: Mountains mirrored in the Ferchensee, de: Berge im Ferchensee gespiegelt }
+  location: { en: "Ferchensee, Mittenwald", de: "Ferchensee, Mittenwald" }
+  date: 2025-11-12
+
+- id: ferchensee-forest
+  image: ../assets/photos/ferchensee-forest.jpg
+  title: { en: Late autumn forest mirrored in the lake, de: Spätherbstlicher Wald im See gespiegelt }
+  location: { en: "Ferchensee, Mittenwald", de: "Ferchensee, Mittenwald" }
+  date: 2025-11-12
+  featured: true
+
+- id: mittenwald-meadow
+  image: ../assets/photos/mittenwald-meadow.jpg
+  title: { en: Meadow path below the mountains, de: Wiesenweg unter den Bergen }
+  location: { en: Mittenwald, de: Mittenwald }
+  date: 2025-11-12
+
+# ---- Italy, October 2025 ----
+- id: florence-duomo
+  image: ../assets/photos/florence-duomo.jpg
+  title: { en: Florence Cathedral reflected in a puddle, de: Der Dom von Florenz in einer Pfütze gespiegelt }
+  location: { en: "Florence, Italy", de: "Florenz, Italien" }
+  date: 2025-10-05
+  featured: true
+
+- id: colosseum
+  image: ../assets/photos/colosseum.jpg
+  title: { en: The Colosseum with stone pines, de: Das Kolosseum mit Pinien }
+  location: { en: "Rome, Italy", de: "Rom, Italien" }
+  date: 2025-10-07
+  featured: true
+
+- id: trevi-fountain
+  image: ../assets/photos/trevi-fountain.jpg
+  title: { en: Trevi Fountain, de: Trevi-Brunnen }
+  location: { en: "Rome, Italy", de: "Rom, Italien" }
+  date: 2025-10-09
+  featured: true
+
+- id: colosseum-arches
+  image: ../assets/photos/colosseum-arches.jpg
+  title: { en: Arches of the Colosseum, de: Bögen des Kolosseums }
+  location: { en: "Rome, Italy", de: "Rom, Italien" }
+  date: 2025-10-09
+
+# ---- Brazil, September 2021 ----
+- id: lencois-dune
+  image: ../assets/photos/lencois-dune.jpg
+  title: { en: Dune and lagoon, de: Düne und Lagune }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-07
+  featured: true
+
+- id: lencois-sunset
+  image: ../assets/photos/lencois-sunset.jpg
+  title: { en: Sunset over the dunes, de: Sonnenuntergang über den Dünen }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-07
+  featured: true
+
+- id: lencois-evening-lagoon
+  image: ../assets/photos/lencois-evening-lagoon.jpg
+  title: { en: Evening light on a lagoon, de: Abendlicht auf einer Lagune }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-07
+
+- id: lencois-sand
+  image: ../assets/photos/lencois-sand.jpg
+  title: { en: Wind ripples in the sand, de: Windrippel im Sand }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-09
+
+- id: lencois-lagoon
+  image: ../assets/photos/lencois-lagoon.jpg
+  title: { en: Lagoon between white dunes, de: Lagune zwischen weißen Dünen }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-09
+
+- id: lencois-panorama
+  image: ../assets/photos/lencois-panorama.jpg
+  title: { en: Dune panorama at sunset, de: Dünenpanorama bei Sonnenuntergang }
+  location: { en: "Lençóis Maranhenses, Brazil", de: "Lençóis Maranhenses, Brasilien" }
+  date: 2021-09-09
+
+- id: pedra-furada
+  image: ../assets/photos/pedra-furada.jpg
+  title: { en: The rock arch Pedra Furada, de: Der Felsbogen Pedra Furada }
+  location: { en: "Jericoacoara, Brazil", de: "Jericoacoara, Brasilien" }
+  date: 2021-09-13
+  featured: true
+
+- id: ceara-fishing-boat
+  image: ../assets/photos/ceara-fishing-boat.jpg
+  title: { en: Fishing boat at dusk, de: Fischerboot in der Dämmerung }
+  location: { en: "Ceará, Brazil", de: "Ceará, Brasilien" }
+  date: 2021-09-14
+  featured: true
+
+- id: ceara-pergola
+  image: ../assets/photos/ceara-pergola.jpg
+  title: { en: Sea view through a pergola, de: Meerblick durch eine Pergola }
+  location: { en: "Ceará, Brazil", de: "Ceará, Brasilien" }
+  date: 2021-09-23

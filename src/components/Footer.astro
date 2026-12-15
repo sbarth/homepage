@@ -1,0 +1,23 @@
+---
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <span>© {year} {site.title} — {t('footer.role')}</span>
+    <span class="footer-links">
+      <a href={localePath(lang, '/imprint.html')}>{t('footer.imprint')}</a>
+      <a href={localePath(lang, '/privacy.html')}>{t('footer.privacy')}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </span>
+  </div>
+</footer>

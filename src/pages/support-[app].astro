@@ -1,0 +1,15 @@
+---
+// Builds /support-<slug>.html for every app in src/content/apps/.
+// These URLs are linked in the App Store: never rename this file.
+import { getCollection } from 'astro:content';
+import SupportPage from '../components/SupportPage.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({ params: { app: app.id }, props: { app } }));
+}
+
+const { app } = Astro.props;
+---
+
+<SupportPage lang="en" app={app} />

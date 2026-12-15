@@ -1,0 +1,68 @@
+---
+/**
+ * Privacy policy for the website and all apps (one section per app, anchor = slug,
+ * e.g. /privacy.html#lefty – that URL goes into App Store Connect as privacy policy URL).
+ * App texts come from `privacy` in src/content/apps/<slug>.yaml.
+ */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const apps = (await getCollection('apps'))
+  .filter((app) => app.data[lang].privacy)
+  .sort((a, b) => a.data.order - b.data.order);
+const githubPrivacy = 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement';
+---
+
+<Base lang={lang} title={`${t('privacy.title')} | ${site.name}`} description={t('privacy.lead')}>
+  <section class="section privacy">
+    <div class="narrow">
+      <div class="section-head">
+        <h1>{t('privacy.title')}</h1>
+        <p>{t('privacy.lead')}</p>
+      </div>
+
+      <section class="support-section glass">
+        <h2>{t('privacy.controller.title')}</h2>
+        <p>{t('privacy.controller.text', { name: site.name })} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </section>
+
+      <section class="support-section glass" id="website">
+        <h2>{t('privacy.site.title')}</h2>
+        <p>{t('privacy.site.hosting')} <a class="link-more" href={githubPrivacy} target="_blank" rel="noopener noreferrer">{t('privacy.site.githubLink')}</a></p>
+        <p>{t('privacy.site.noTracking')}</p>
+        <p>{t('privacy.site.theme')}</p>
+        <p>{t('privacy.site.mail')}</p>
+        <p>{t('privacy.site.links')}</p>
+      </section>
+
+      <h2 class="privacy-apps-title">{t('privacy.apps.title')}</h2>
+      {
+        apps.map((app) => (
+          <section class="support-section glass privacy-app" id={app.id} style={`--app-color: ${app.data.color}`}>
+            <div class="privacy-app-head">
+              <Image class="app-icon" src={app.data.icon} alt="" width={112} height={112} />
+              <h2>{app.data.name}</h2>
+            </div>
+            {app.data[lang].privacy!.map((p) => <p>{p}</p>)}
+          </section>
+        ))
+      }
+
+      <section class="support-section glass">
+        <h2>{t('privacy.rights.title')}</h2>
+        <p>{t('privacy.rights.text')}</p>
+      </section>
+
+      <p class="privacy-updated">{t('privacy.updated')}</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,186 @@
+---
+/**
+ * Support page of one app. Every app gets the same layout, only the data
+ * from src/content/apps/<slug>.yaml differs. Sections without data are left out.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+  app: CollectionEntry<'apps'>;
+}
+
+const { lang, app } = Astro.props;
+const t = useTranslations(lang);
+const d = app.data;
+const text = d[lang];
+const vars = { app: d.name };
+const shots = d.screenshots?.[lang] ?? [];
+const fullName = d.subtitle ? `${d.name} – ${d.subtitle}` : d.name;
+
+// ---------- search engine data ----------
+const deviceNames: Record<string, string> = { iOS: 'iPhone', iPadOS: 'iPad', macOS: 'Mac', watchOS: 'Apple Watch', Android: 'Android', Web: 'Web' };
+const devices = d.platforms.map((p) => deviceNames[p]).join(' & ');
+const seoTitle = text.seo?.title ?? t('support.seoTitle', { app: fullName, devices });
+const seoDescription = text.seo?.description ?? `${fullName}: ${text.summary} ${t('support.seoSuffix')}`;
+const pageUrl = new URL(localePath(lang, `/support-${app.id}.html`), site.url).href;
+const abs = (src: string) => new URL(src, site.url).href;
+const iconPng = await getImage({ src: d.icon, width: 512, height: 512, format: 'png' });
+const shotUrls = await Promise.all(shots.map(async (s) => abs((await getImage({ src: s.src, width: 660, format: 'webp' })).src)));
+const appStoreId = d.appStoreUrl?.match(/id(\d+)/)?.[1];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: d.name,
+    ...(d.subtitle && { alternateName: fullName }),
+    description: text.intro[0],
+    url: pageUrl,
+    image: abs(iconPng.src),
+    ...(shotUrls.length > 0 && { screenshot: shotUrls }),
+    operatingSystem: d.platforms.join(', '),
+    applicationCategory: d.category,
+    inLanguage: lang,
+    ...(d.appStoreUrl && { installUrl: d.appStoreUrl, downloadUrl: d.appStoreUrl }),
+    ...(d.free && { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }),
+    author: { '@type': 'Person', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: new URL(localePath(lang, '/'), site.url).href },
+      { '@type': 'ListItem', position: 2, name: `${d.name} ${t('support.title')}`, item: pageUrl },
+    ],
+  },
+];
+if (text.faq && text.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: text.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<Base lang={lang} title={seoTitle} description={seoDescription} image={d.icon} jsonLd={jsonLd}>
+  {/* Safari on iPhone shows a small "Open in App Store" banner */}
+  {appStoreId && <meta slot="head" name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
+  <section class="support-hero" style={`--app-color: ${d.color}`}>
+    <div class="container">
+      <Image class="app-icon" src={d.icon} alt={`${t('apps.iconAlt')} ${d.name}`} width={296} height={296} loading="eager" />
+      <h1>
+        {d.name}
+        {d.subtitle && <span class="app-subtitle">{d.subtitle}</span>}
+      </h1>
+      <p class="tagline">{text.tagline}</p>
+      <div class="actions">
+        {
+          d.appStoreUrl && (
+            <a class="btn" href={d.appStoreUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="apple" />
+              {t('support.download')}
+            </a>
+          )
+        }
+        {
+          d.playStoreUrl && (
+            <a class="btn" href={d.playStoreUrl} target="_blank" rel="noopener noreferrer">
+              {t('apps.playStore')}
+            </a>
+          )
+        }
+        <a class="link-back" href={localePath(lang, '/')}>{t('support.back')}</a>
+      </div>
+      {
+        shots.length > 0 && (
+          <div class="phones phones--row">
+            {shots.map((shot) => (
+              <Phone src={shot.src} alt={shot.alt} width={220} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <div class="support-body" style={`--app-color: ${d.color}`}>
+    <div class="narrow">
+      <section class="support-section glass reveal">
+        <h2>{t('support.what', vars)}</h2>
+        {text.intro.map((p) => <p>{p}</p>)}
+        {
+          text.features && (
+            <ul class="check-list">
+              {text.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          )
+        }
+        {text.outro?.map((p) => <p>{p}</p>)}
+        {d.supportStatus === 'placeholder' && <p>{t('support.placeholder', vars)}</p>}
+      </section>
+
+      {
+        text.notFor && (
+          <section class="support-section glass reveal">
+            <h2>{t('support.not', vars)}</h2>
+            <p>{text.notFor.intro}</p>
+            <ul class="check-list check-list--not">
+              {text.notFor.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        text.faq && text.faq.length > 0 && (
+          <section class="support-section glass reveal">
+            <h2>{t('support.faq')}</h2>
+            <div class="faq" aria-label={t('support.faqLabel', vars)}>
+              {text.faq.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <section class="support-contact glass reveal">
+        <h2>{t('support.contact')}</h2>
+        <p>{t('support.contactLead')}</p>
+        <div class="actions">
+          <a class="btn" href={`mailto:${d.supportEmail}?subject=${encodeURIComponent(`${d.name} Support`)}`}>
+            <Icon name="mail" />
+            {d.supportEmail}
+          </a>
+        </div>
+        <p>{t('support.response')}</p>
+        {
+          text.privacy && (
+            <p class="support-privacy">
+              <a class="link-more" href={`${localePath(lang, '/privacy.html')}#${app.id}`}>{t('support.privacy', vars)}</a>
+            </p>
+          )
+        }
+      </section>
+    </div>
+  </div>
+</Base>

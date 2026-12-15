@@ -1,0 +1,124 @@
+name: Lefty
+subtitle: Budget Tracker
+order: 2
+icon: ../../assets/apps/lefty/icon.png
+color: "#E2641B"
+screenshots:
+  en:
+    - src: ../../assets/apps/lefty/screenshots/en/01-overview.png
+      alt: Lefty overview with remaining monthly budget, days left, spending per day and a chart of expenses by category
+    - src: ../../assets/apps/lefty/screenshots/en/02-transactions.png
+      alt: Lefty transaction list with expenses grouped by day and category
+    - src: ../../assets/apps/lefty/screenshots/en/03-add-expense.png
+      alt: Adding an expense in Lefty with category, amount and date
+  de:
+    - src: ../../assets/apps/lefty/screenshots/de/01-overview.png
+      alt: Lefty-Übersicht mit verbleibendem Monatsbudget, restlichen Tagen, Budget pro Tag und Ausgaben nach Kategorie
+    - src: ../../assets/apps/lefty/screenshots/de/02-transactions.png
+      alt: Lefty-Buchungsliste mit Ausgaben nach Tag und Kategorie
+    - src: ../../assets/apps/lefty/screenshots/de/03-add-expense.png
+      alt: Neue Ausgabe in Lefty erfassen mit Kategorie, Betrag und Datum
+category: FinanceApplication
+free: true
+appStoreUrl: https://apps.apple.com/us/app/lefty-budget-tracker/id6758635422
+platforms: [iOS]
+supportEmail: stefanbarth1984@gmail.com
+supportStatus: live
+
+en:
+  seo:
+    title: Lefty – Free Budget Tracker for iPhone | Support & FAQ
+    description: Lefty is a simple, free budget tracker for iPhone. Set a monthly budget, log expenses in seconds and see what’s left. Help, FAQ and contact.
+  summary: A simple budget tracker that shows how much money you have left this month.
+  tagline: Track your spending and save smarter with Lefty.
+  intro:
+    - Lefty is a simple budget tracker for iPhone – your companion for clear budget planning. Set your monthly budget and log every expense in seconds. The app shows you at any time how much money you still have left for the current month, and how much you can spend per day.
+  features:
+    - Set a monthly or weekly budget with your own start day
+    - Track expenses in seconds with amount, date and category
+    - See your remaining budget and your daily spending limit at a glance
+    - Spending by category in a clear chart
+    - Help popups explain everything on the overview
+  outro:
+    - Whether it’s daily life, travel, or larger purchases – with Lefty, you stay in control of your finances and make more conscious decisions.
+  notFor:
+    intro: Lefty is not a complex finance tool or full-fledged accounting software. It is made for everyday spending and keeps things deliberately simple.
+    items:
+      - No bank connection – you add your expenses yourself
+      - No payment functionality
+      - No complete household accounting or complex finance tools
+      - Not a replacement for professional financial advice
+  privacy:
+    - Lefty does not collect any personal data. Your budget, your transactions and your categories are stored only on your iPhone.
+    - There is no account, no server, no analytics and no advertising. The app does not send anything over the internet.
+    - If you write me an e-mail from the app, your mail app opens and you decide what you send. Downloads are handled by Apple; Apple's privacy policy applies to them.
+  faq:
+    - q: Is Lefty a free budget tracker?
+      a: Yes, all features for budget and expense tracking are free to use and will remain free.
+    - q: How can I keep track of my monthly budget?
+      a: Set your budget once, then log each expense right after paying – it takes only a few seconds. The “Overview” always shows your remaining budget, how much you have spent so far and how many days are left in the current period.
+    - q: How much can I spend per day?
+      a: Lefty calculates this for you. The “per day” value on the “Overview” is your remaining budget divided by the days left in the current period, so you can see right away whether you are on track.
+    - q: How can I change my budget or the start day?
+      a: On the “Overview”, tap the pencil at the top right. There you can set your “Budget”, choose the “Interval” (weekly or monthly) and the “Startday” of your period.
+    - q: How do I add an expense?
+      a: Tap the + button, enter the amount, choose a date (today by default, to keep it easy) and select one of 7 categories.
+    - q: How can I change or delete a transaction?
+      a: Open “Transactions” and swipe left on the transaction you want to change or delete. You can then edit the details or remove it entirely. Swiping completely to the left removes the transaction right away.
+    - q: The given categories are not sufficient
+      a: Currently the most used categories are provided, in the future it is planned to allow users to create custom categories.
+    - q: Can I log recurring expenses?
+      a: No, recurring expenses are not supported as it would increase the complexity of the app. Lefty is meant for simple and quick expense tracking.
+    - q: How can I get help?
+      a: If you need help with Lefty, please send a mail to stefanbarth1984@gmail.com
+    - q: How can I support Lefty?
+      a: Share the app with your friends, rate it in the App Store (“Rate Lefty” in the app) or send me your feedback – it really helps me improve Lefty.
+
+de:
+  seo:
+    title: Lefty – Kostenlose Budget-App fürs iPhone | Hilfe & FAQ
+    description: Lefty ist eine einfache, kostenlose Budget-App fürs iPhone. Monatsbudget festlegen, Ausgaben in Sekunden erfassen und sehen, was übrig bleibt. Hilfe & FAQ.
+  summary: Eine einfache Budget-App, die dir zeigt, wie viel Geld diesen Monat noch übrig ist.
+  tagline: Behalte deine Ausgaben im Blick und spare clever mit Lefty.
+  intro:
+    - Lefty ist eine einfache Budget-App fürs iPhone – dein Begleiter für eine übersichtliche Budgetplanung. Lege dein Monatsbudget fest und erfasse jede Ausgabe in Sekunden. Die App zeigt dir jederzeit, wie viel Geld dir im laufenden Monat noch bleibt und wie viel du pro Tag ausgeben kannst.
+  features:
+    - Monats- oder Wochenbudget mit eigenem Starttag
+    - Ausgaben in Sekunden erfassen – mit Betrag, Datum und Kategorie
+    - Restbudget und Tagesbudget auf einen Blick
+    - Ausgaben nach Kategorien in einem übersichtlichen Diagramm
+    - Hilfe-Popups erklären alles in der Übersicht
+  outro:
+    - Ob Alltag, Reisen oder größere Anschaffungen – mit Lefty behältst du deine Finanzen im Griff und triffst bewusstere Entscheidungen.
+  notFor:
+    intro: Lefty ist kein komplexes Finanz-Tool und keine Buchhaltungssoftware. Die App ist für die alltäglichen Ausgaben gemacht und bleibt bewusst einfach – eine leichte Alternative zum klassischen Haushaltsbuch.
+    items:
+      - Keine Bankanbindung – du trägst deine Ausgaben selbst ein
+      - Keine Zahlungsfunktion
+      - Kein vollständiges Haushaltsbuch und keine komplizierten Finanztools
+      - Kein Ersatz für professionelle Finanzberatung
+  privacy:
+    - Lefty sammelt keine persönlichen Daten. Dein Budget, deine Buchungen und deine Kategorien werden nur auf deinem iPhone gespeichert.
+    - Es gibt kein Konto, keinen Server, keine Analyse und keine Werbung. Die App schickt nichts über das Internet.
+    - Wenn du mir aus der App eine E-Mail schreibst, öffnet sich deine Mail-App und du entscheidest, was du schickst. Den Download wickelt Apple ab; dafür gilt Apples Datenschutzerklärung.
+  faq:
+    - q: Ist Lefty eine kostenlose Budget-App?
+      a: Ja, alle Funktionen für Budget und Ausgabenerfassung sind kostenlos und bleiben es auch.
+    - q: Wie behalte ich meine Ausgaben im Blick?
+      a: Lege einmal dein Budget fest und trage jede Ausgabe direkt nach dem Bezahlen ein – das dauert nur ein paar Sekunden. In der „Übersicht“ siehst du jederzeit dein verbleibendes Budget, was du schon ausgegeben hast und wie viele Tage im aktuellen Zeitraum noch übrig sind.
+    - q: Wie viel Geld kann ich pro Tag ausgeben?
+      a: Das rechnet Lefty für dich aus. Der Wert „Pro Tag“ in der „Übersicht“ ist dein verbleibendes Budget geteilt durch die restlichen Tage im aktuellen Zeitraum. So siehst du sofort, ob du im Plan bist.
+    - q: Wie ändere ich mein Budget oder den Starttag?
+      a: Tippe in der „Übersicht“ oben rechts auf den Stift. Dort legst du dein „Budget“ fest, wählst das „Intervall“ (wöchentlich oder monatlich) und den „Starttag“ deines Zeitraums.
+    - q: Wie erfasse ich eine Ausgabe?
+      a: Tippe auf den Plus-Button, gib einen Betrag ein, wähle ein Datum (standardmäßig heute, damit es einfach bleibt) und eine von 7 Kategorien.
+    - q: Wie ändere oder lösche ich eine Buchung?
+      a: Öffne „Buchungen“ und wische auf der gewünschten Buchung nach links. Dann kannst du die Details bearbeiten oder sie ganz entfernen. Wischst du komplett nach links, wird die Buchung direkt gelöscht.
+    - q: Mir reichen die vorhandenen Kategorien nicht
+      a: Aktuell gibt es die am häufigsten genutzten Kategorien. Eigene Kategorien sind für die Zukunft geplant.
+    - q: Kann ich wiederkehrende Ausgaben erfassen?
+      a: Nein, wiederkehrende Ausgaben werden nicht unterstützt, weil das die App deutlich komplexer machen würde. Lefty ist bewusst für schnelles, einfaches Erfassen gedacht.
+    - q: Wie bekomme ich Hilfe?
+      a: Wenn du Hilfe zu Lefty brauchst, schreib einfach eine Mail an stefanbarth1984@gmail.com
+    - q: Wie kann ich Lefty unterstützen?
+      a: Empfiehl die App weiter, bewerte sie im App Store („Bewerte Lefty“ in der App) oder schick mir dein Feedback – das hilft mir sehr, Lefty zu verbessern.

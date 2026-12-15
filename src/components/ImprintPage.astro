@@ -1,0 +1,42 @@
+---
+/**
+ * Imprint (Impressum, § 5 DDG). Kept out of search engines (noindex, not in the sitemap),
+ * so the postal address doesn't show up in search results. It only has to be easy to reach: footer link.
+ * The address is written as HTML character references: readable for people and screen readers,
+ * but not as plain text for simple address harvesters.
+ */
+import Base from '../layouts/Base.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const a = site.address;
+const encode = (text: string) => [...text].map((c) => `&#${c.codePointAt(0)};`).join('');
+const address = [site.name, a.street, `${a.postalCode} ${a.city}`, a.country[lang]].map(encode).join('<br />');
+---
+
+<Base lang={lang} title={`${t('imprint.title')} | ${site.name}`} description={t('imprint.legal')} noindex>
+  <section class="section privacy">
+    <div class="narrow">
+      <div class="section-head">
+        <h1>{t('imprint.title')}</h1>
+        <p>{t('imprint.legal')}</p>
+      </div>
+
+      <section class="support-section glass">
+        <address class="imprint-address" set:html={address} />
+      </section>
+
+      <section class="support-section glass">
+        <h2>{t('imprint.contact')}</h2>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a class="link-more" href={localePath(lang, '/privacy.html')}>{t('imprint.privacy')}</a></p>
+      </section>
+    </div>
+  </section>
+</Base>
