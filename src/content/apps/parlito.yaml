@@ -2,6 +2,7 @@
 # Level sources and revised translations: from Stefan and LicenseView.swift (2026-12-15).
 # Screenshots: version 1.3.0, taken with the app's own script (alexandria, fastlane/take_screenshots.sh) in en and de.
 # supportStatus: live since 2026-12-15 (texts approved by Stefan).
+# Pronunciation and progress: from the app code (Pronunciation.swift, LearningProgressView.swift), 2026-12-16.
 name: Parlito
 order: 1
 icon: ../../assets/apps/parlito/icon.webp
@@ -40,10 +41,10 @@ en:
   features:
     - Over 2,500 of the most common English words with German translations
     - Language levels A1 to C2 and the word type for every word
-    - Flashcard quiz – tap to flip, swipe right or left
-    - Words you don’t know yet come up more often
-    - Search, favorites and your own words
-    - Daily reminder at a time you choose
+    - Flashcard quiz – tap to flip, swipe right or left. Words you don’t know yet come up more often
+    - Hear every word spoken, in English and in German
+    - Your progress per level, words practised today and days in a row
+    - Search, favorites, your own words and a daily reminder
   notFor:
     intro: Parlito is not a complete language course. It focuses on one thing – building your English vocabulary.
     items:
@@ -69,6 +70,10 @@ en:
       a: The Pareto principle says that you can do 80 % of the work with only 20 % of the effort. Applied to vocabulary, a small set of very common words gets you surprisingly far – so Parlito focuses on them instead of rare words.
     - q: How does the quiz work?
       a: Open “Quiz” and tap the card to flip it and see the translation. If you knew the word, swipe right – it will appear less often. If you didn’t, swipe left – it will come up more often.
+    - q: How do I hear how an English word is pronounced?
+      a: Tap the speaker at the bottom left of the card. Parlito reads the word aloud – on the English side in English, on the German side in German. It uses the voices built into your iPhone, so it also works offline. For a more natural voice, download an “Enhanced” or “Premium” voice in the iPhone settings under Accessibility → Spoken Content → Voices.
+    - q: How can I see my learning progress?
+      a: Open “Progress”. You see how many words you know, a bar for each level from A1 to C2, how many words you practised today and how many days in a row you have learned. A word counts as known when you got at least 80 % of your answers right. To start over, tap “Reset progress” at the bottom – your favorites and your own words stay.
     - q: Can I add my own words?
       a: Yes. You can add your own vocabulary and edit existing words. In the vocabulary list, swipe on a word to edit or delete it.
     - q: Can I practice only certain words?
@@ -92,10 +97,10 @@ de:
   features:
     - Über 2.500 der wichtigsten englischen Wörter mit deutscher Übersetzung
     - Sprachniveau A1 bis C2 und Wortart zu jedem Wort
-    - Vokabeltrainer mit Karteikarten – tippen zum Umdrehen, nach rechts oder links wischen
-    - Wörter, die du noch nicht kannst, kommen öfter dran
-    - Suche, Favoriten und eigene Vokabeln
-    - Tägliche Erinnerung zu einer Uhrzeit deiner Wahl
+    - Vokabeltrainer mit Karteikarten – tippen zum Umdrehen, nach rechts oder links wischen. Wörter, die du noch nicht kannst, kommen öfter dran
+    - Aussprache zu jedem Wort, auf Englisch und auf Deutsch
+    - Dein Fortschritt pro Sprachniveau, heute geübte Wörter und Lerntage in Folge
+    - Suche, Favoriten, eigene Vokabeln und eine tägliche Erinnerung
   notFor:
     intro: Parlito ist kein kompletter Sprachkurs. Die App konzentriert sich auf eine Sache – deinen englischen Wortschatz.
     items:
@@ -121,6 +126,10 @@ de:
       a: Das Pareto-Prinzip besagt, dass man mit 20 % Aufwand 80 % der Arbeit erledigt. Beim Vokabellernen heißt das – wenige, sehr häufige Wörter bringen dich erstaunlich weit. Deshalb konzentriert sich Parlito auf sie statt auf seltene Wörter.
     - q: Wie funktioniert das Quiz?
       a: Öffne „Quiz“ und tippe auf die Karte, um sie umzudrehen und die Übersetzung zu sehen. Wusstest du das Wort, wische nach rechts – es kommt dann seltener. Wusstest du es nicht, wische nach links – dann kommt es öfter dran.
+    - q: Wie höre ich die Aussprache eines englischen Wortes?
+      a: Tippe auf den Lautsprecher unten links auf der Karte. Parlito liest das Wort vor – auf der englischen Seite auf Englisch, auf der deutschen auf Deutsch. Dafür nutzt die App die Stimmen deines iPhones, das klappt also auch offline. Für eine natürlichere Stimme lade in den iPhone-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen eine „Erweitert“- oder „Premium“-Stimme.
+    - q: Wo sehe ich meinen Lernfortschritt?
+      a: Öffne „Fortschritt“. Dort siehst du, wie viele Wörter du sicher kannst, einen Balken für jedes Sprachniveau von A1 bis C2, wie viele Wörter du heute geübt hast und an wie vielen Tagen in Folge du gelernt hast. Ein Wort gilt als sicher, wenn mindestens 80 % deiner Antworten richtig waren. Willst du neu anfangen, tippe ganz unten auf „Fortschritt zurücksetzen“ – deine Favoriten und eigenen Wörter bleiben.
     - q: Kann ich eigene Vokabeln hinzufügen?
       a: Ja. Du kannst eigene Vokabeln hinzufügen und bestehende bearbeiten. In der Vokabelliste wischst du auf einem Wort, um es zu bearbeiten oder zu löschen.
     - q: Kann ich nur bestimmte Wörter üben?
