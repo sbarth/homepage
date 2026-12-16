@@ -143,7 +143,9 @@ Built into the templates, so every page and every app gets it automatically:
 - Sitemap via `@astrojs/sitemap` (`/sitemap-index.xml`, with hreflang alternates). Its URLs are rewritten
   in `astro.config.mjs` to the real `.html` URLs. The gallery is left out while it has no photos.
 - `public/robots.txt` points to the sitemap.
-- After go-live: add the domain to Google Search Console and submit `https://stefanbarth.eu/sitemap-index.xml`.
+- Google Search Console: domain property `stefanbarth.eu` (verified 2026-12-16 via a TXT record set by IONOS – keep it),
+  sitemap `https://stefanbarth.eu/sitemap-index.xml` submitted (domain properties need the full URL), the four support
+  pages requested for indexing. New pages: request indexing under "URL-Prüfung".
 
 ## Photos
 
@@ -218,8 +220,8 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
   app's own script (`alexandria/VocabularyTrainer2/fastlane/take_screenshots.sh`, copy with `LOCALES` en + de and
   `SCREENS="quiz vocabulary vocabularyFilter"`). Still to check once 1.3.0 is in the App Store: the texts against the
   new app (Premium filter, learning methods; daily reminder in the settings).
-- After go-live (Stefan): add the domain to Google Search Console and submit the sitemap; in App Store Connect
-  switch the privacy policy URLs (see above); then `sbarth/docs` can go.
+- After go-live (Stefan): in App Store Connect switch the privacy policy URLs (see above); then `sbarth/docs` can go.
+  In 2–4 weeks: check Search Console ("Leistung") and App Store search terms, then sharpen the support page texts.
 
 ## Decision log
 
