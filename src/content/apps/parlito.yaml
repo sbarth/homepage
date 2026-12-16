@@ -3,6 +3,7 @@
 # Screenshots: version 1.3.0, taken with the app's own script (alexandria, fastlane/take_screenshots.sh) in en and de.
 # supportStatus: live since 2026-12-15 (texts approved by Stefan).
 # Pronunciation and progress: from the app code (Pronunciation.swift, LearningProgressView.swift), 2026-12-16.
+# New iPhone FAQ: data in default SwiftData/UserDefaults locations, included in backups (Stefan, 2026-12-16).
 name: Parlito
 order: 1
 icon: ../../assets/apps/parlito/icon.webp
@@ -74,6 +75,8 @@ en:
       a: Tap the speaker at the bottom left of the card. Parlito reads the word aloud – on the English side in English, on the German side in German. It uses the voices built into your iPhone, so it also works offline. For a more natural voice, download an “Enhanced” or “Premium” voice in the iPhone settings under Accessibility → Spoken Content → Voices.
     - q: How can I see my learning progress?
       a: Open “Progress”. You see how many words you know, a bar for each level from A1 to C2, how many words you practised today and how many days in a row you have learned. A word counts as known when you got at least 80 % of your answers right. To start over, tap “Reset progress” at the bottom – your favorites and your own words stay.
+    - q: Do I keep my progress when I get a new iPhone?
+      a: Yes, if you set up your new iPhone from your old one – with Quick Start, an iCloud backup or a backup on your computer. Your progress, favorites, your own words and your settings move with it. For the iCloud backup, Parlito must be turned on in the iPhone settings under your name → iCloud → iCloud Backup (it is by default). If you set up the iPhone as new or delete the app, your data is gone. “Parlito Premium” stays yours – tap “Restore purchase” under “More” in the app.
     - q: Can I add my own words?
       a: Yes. You can add your own vocabulary and edit existing words. In the vocabulary list, swipe on a word to edit or delete it.
     - q: Can I practice only certain words?
@@ -130,6 +133,8 @@ de:
       a: Tippe auf den Lautsprecher unten links auf der Karte. Parlito liest das Wort vor – auf der englischen Seite auf Englisch, auf der deutschen auf Deutsch. Dafür nutzt die App die Stimmen deines iPhones, das klappt also auch offline. Für eine natürlichere Stimme lade in den iPhone-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen eine „Erweitert“- oder „Premium“-Stimme.
     - q: Wo sehe ich meinen Lernfortschritt?
       a: Öffne „Fortschritt“. Dort siehst du, wie viele Wörter du sicher kannst, einen Balken für jedes Sprachniveau von A1 bis C2, wie viele Wörter du heute geübt hast und an wie vielen Tagen in Folge du gelernt hast. Ein Wort gilt als sicher, wenn mindestens 80 % deiner Antworten richtig waren. Willst du neu anfangen, tippe ganz unten auf „Fortschritt zurücksetzen“ – deine Favoriten und eigenen Wörter bleiben.
+    - q: Bleibt mein Lernfortschritt bei einem neuen iPhone erhalten?
+      a: Ja, wenn du dein neues iPhone aus dem alten einrichtest – mit Schnellstart, einem iCloud-Backup oder einem Backup auf deinem Computer. Dein Fortschritt, deine Favoriten, deine eigenen Wörter und deine Einstellungen kommen mit. Für das iCloud-Backup muss Parlito in den iPhone-Einstellungen unter deinem Namen → iCloud → iCloud-Backup eingeschaltet sein (das ist es von Anfang an). Richtest du das iPhone als neues Gerät ein oder löschst du die App, sind deine Daten weg. „Parlito Premium“ bleibt dir – tippe in der App unter „Mehr“ auf „Kauf wiederherstellen“.
     - q: Kann ich eigene Vokabeln hinzufügen?
       a: Ja. Du kannst eigene Vokabeln hinzufügen und bestehende bearbeiten. In der Vokabelliste wischst du auf einem Wort, um es zu bearbeiten oder zu löschen.
     - q: Kann ich nur bestimmte Wörter üben?
