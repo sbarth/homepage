@@ -25,7 +25,8 @@ screenshots:
       alt: Parlito-Filter nach Sprachniveau A1 bis C2, Wortart, Favoriten und Erfolgsrate
 category: EducationalApplication
 free: true
-appStoreUrl: https://apps.apple.com/us/app/parlito/id6627338671
+# /de/: Parlito is only sold in DE, AT and CH; /us/ shows "not found" in a browser.
+appStoreUrl: https://apps.apple.com/de/app/parlito/id6627338671
 platforms: [iOS]
 supportEmail: stefanbarth1984@gmail.com
 supportStatus: live

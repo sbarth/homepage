@@ -247,3 +247,4 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
   plain text files on GitHub. The "Photos" nav link is now decided in `Base.astro` for every page.
 - 2026-12-15: Imprint page with Stefan's address, `noindex` and not in the sitemap, so it doesn't show up in search.
 - 2026-12-15: Went live. The old static site was removed from `sbarth/homepage`, Pages now deploys via GitHub Actions.
+- 2026-12-30: Parlito `appStoreUrl` switched from `/us/` to `/de/`: the app is only sold in DE, AT, CH, so the `/us/` page (and a link without a country code) shows "not found" in a browser. Lefty stays `/us/` (sold there, link works).
