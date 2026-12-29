@@ -230,7 +230,9 @@ The footer link "Solar system" / "Sonnensystem" opens a `<dialog>` (`src/compone
 eight planets at today's positions, drawn on a canvas. Positions come from JPL's Keplerian elements
 ("Approximate Positions of the Planets", valid 1800–2050, error well below 1°), calculated in the browser.
 Orbital periods are real; distances use a square-root scale (checkbox: true distances); sizes are not to scale.
-Time-lapse only runs when the visitor presses the button. A checkbox "Pluto is a planet – Jerry" adds Pluto (and zooms out). The canvas is always dark ("space"), in both modes.
+Time-lapse only runs when the visitor presses the button. A checkbox "Pluto is a planet – Jerry" adds Pluto (and zooms out). Zoom with wheel, pinch or the +/− buttons, drag to pan, double click resets. Zoomed in all the way (zoom ≥ 40), 15 larger moons appear: circular orbits with real
+period and orbit plane, starting from JPL Horizons state vectors of 2026-12-29 (error < 2° per year; refresh the
+vectors in `MOONS` if it drifts too far), Earth's Moon from a lunar formula. Moon distances use a log scale. The canvas is always dark ("space"), in both modes.
 
 ## Decision log
 

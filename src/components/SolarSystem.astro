@@ -28,6 +28,9 @@ const strings = {
     t('solar.neptune'),
     t('solar.pluto'),
   ],
+  moon: t('solar.moon'),
+  ganymede: t('solar.ganymede'),
+  callisto: t('solar.callisto'),
   play: t('solar.play'),
   pause: t('solar.pause'),
 };
@@ -45,11 +48,21 @@ const strings = {
       </button>
     </div>
 
-    <canvas class="solar-canvas" data-solar-canvas role="img" aria-label={t('solar.canvasLabel')}></canvas>
+    <div class="solar-stage">
+      <canvas class="solar-canvas" data-solar-canvas role="img" aria-label={t('solar.canvasLabel')}></canvas>
+      <div class="solar-zoom">
+        <button type="button" data-solar-zoom="in" aria-label={t('solar.zoomIn')}>+</button>
+        <button type="button" data-solar-zoom="out" aria-label={t('solar.zoomOut')}>−</button>
+        <button type="button" data-solar-zoom="reset" aria-label={t('solar.zoomReset')}>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    </div>
 
     <div class="solar-controls">
       <button type="button" class="btn solar-play" data-solar-play>{t('solar.play')}</button>
       <select class="solar-speed" data-solar-speed aria-label={t('solar.speed')}>
+        <option value="1">{t('solar.speedDay')}</option>
         <option value="30">{t('solar.speedMonth')}</option>
         <option value="365.25" selected>{t('solar.speedYear')}</option>
         <option value="3652.5">{t('solar.speedDecade')}</option>
@@ -70,7 +83,15 @@ const strings = {
 </dialog>
 
 <script>
-  type Strings = { here: string; planets: string[]; play: string; pause: string };
+  type Strings = {
+    here: string;
+    planets: string[];
+    moon: string;
+    ganymede: string;
+    callisto: string;
+    play: string;
+    pause: string;
+  };
 
   // JPL Keplerian elements at J2000 and their rates per century:
   // a [AU], e, I [°], L [°], long. of perihelion [°], long. of ascending node [°]
@@ -100,6 +121,8 @@ const strings = {
   ];
   const EARTH = 2;
   const PLUTO = 8;
+  // planet radius in km: moon distances are drawn on a log scale in planet radii
+  const RADIUS_KM = [2440, 6052, 6371, 3390, 69911, 58232, 25362, 24622, 1188];
   const RAD = Math.PI / 180;
   const DAY = 864e5;
 
@@ -140,6 +163,60 @@ const strings = {
     // number of bodies drawn, and the distance that fills the canvas (Neptune, or Pluto's aphelion)
     const count = () => (plutoBox.checked ? PLUTO + 1 : PLUTO);
     const maxAu = () => (plutoBox.checked ? 49.4 : 30.4);
+    /*
+     * The larger moons, shown only when zoomed in all the way. Circular orbits with the real sidereal period
+     * and orbit plane, starting from their real position: e1/e2 span the orbit plane (projected onto the
+     * ecliptic), from JPL Horizons state vectors at JD 2461403.5 (2026-12-29); e1 points to the moon at
+     * that moment. Error after a year: below 2°. Earth's Moon is calculated with a lunar formula instead.
+     * Names that are the same in English and German are written here, the others are in ui.ts.
+     */
+    const MOON_EPOCH = Date.UTC(2026, 11, 29);
+    const MOONS = [
+      { planet: 2, name: strings.moon, km: 374214, days: 27.321661, e1: [1, 0], e2: [0, 1] },
+      { planet: 3, name: 'Phobos', km: 9411, days: 0.31891023, e1: [0.3373, -0.9181], e2: [0.8363, 0.3937] },
+      { planet: 3, name: 'Deimos', km: 23462, days: 1.263248, e1: [0.7776, -0.5034], e2: [0.4818, 0.862] },
+      { planet: 4, name: 'Io', km: 422741, days: 1.769137786, e1: [-0.9715, -0.2361], e2: [0.2367, -0.9711] },
+      { planet: 4, name: 'Europa', km: 674124, days: 3.551181, e1: [-0.2352, -0.9714], e2: [0.9717, -0.2357] },
+      { planet: 4, name: strings.ganymede, km: 1072478, days: 7.15455296, e1: [-0.9613, -0.2743], e2: [0.275, -0.9609] },
+      { planet: 4, name: strings.callisto, km: 1871170, days: 16.6890184, e1: [0.9215, -0.3884], e2: [0.3882, 0.9209] },
+      { planet: 5, name: 'Enceladus', km: 238873, days: 1.370218, e1: [-0.2626, -0.8441], e2: [0.9611, -0.2716] },
+      { planet: 5, name: 'Rhea', km: 526786, days: 4.518212, e1: [0.2945, -0.8556], e2: [0.9521, 0.2242] },
+      { planet: 5, name: 'Titan', km: 1237739, days: 15.945421, e1: [-0.6337, -0.6601], e2: [0.7685, -0.5966] },
+      { planet: 5, name: 'Iapetus', km: 3506438, days: 79.3215, e1: [0.6718, -0.7399], e2: [0.7154, 0.6359] },
+      { planet: 6, name: 'Titania', km: 436874, days: 8.705872, e1: [-0.4721, 0.2224], e2: [0.8557, -0.1171] },
+      { planet: 6, name: 'Oberon', km: 584124, days: 13.463239, e1: [-0.1648, 0.1739], e2: [0.9635, -0.1821] },
+      { planet: 7, name: 'Triton', km: 354800, days: 5.876854, e1: [0.492, -0.4008], e2: [-0.6919, -0.7188] },
+      { planet: 8, name: 'Charon', km: 19593, days: 6.38723, e1: [0.2311, 0.6832], e2: [0.6977, 0.3798] },
+    ];
+    // Saturn's ring lies in the same plane as its inner moons (Rhea's orbit plane)
+    const RING = MOONS[8];
+
+    /** geocentric ecliptic longitude of the Moon in radians (low-precision lunar theory, error < 0.5°) */
+    function moonLongitude(ms: number) {
+      const d = ms / DAY + 2440587.5 - 2451545;
+      const L = 218.316 + 13.176396 * d;
+      const M = (134.963 + 13.064993 * d) * RAD;
+      const D = (297.85 + 12.190749 * d) * RAD;
+      const Ms = (357.529 + 0.98560028 * d) * RAD;
+      const F = (93.272 + 13.22935 * d) * RAD;
+      const lon = L + 6.289 * Math.sin(M) + 1.274 * Math.sin(2 * D - M) + 0.658 * Math.sin(2 * D)
+        + 0.214 * Math.sin(2 * M) - 0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F);
+      return lon * RAD;
+    }
+    /** angle of a moon on its orbit (0 = its position at MOON_EPOCH) */
+    const moonAngle = (m: (typeof MOONS)[number], ms: number) =>
+      m.planet === EARTH ? moonLongitude(ms) : (2 * Math.PI * (ms - MOON_EPOCH)) / (m.days * DAY);
+    /** distance of a moon from its planet on screen */
+    const moonDistance = (m: (typeof MOONS)[number], planetR: number) =>
+      planetR + 10 + 26 * Math.min(2, zoom / MOON_ZOOM) * Math.log(m.km / RADIUS_KM[m.planet]);
+    /** point of a moon's orbit on screen; y flipped like the planets */
+    const moonPoint = (m: (typeof MOONS)[number], x: number, y: number, d: number, angle: number): [number, number] => [
+      x + d * (Math.cos(angle) * m.e1[0] + Math.sin(angle) * m.e2[0]),
+      y - d * (Math.cos(angle) * m.e1[1] + Math.sin(angle) * m.e2[1]),
+    ];
+    // moons fade in from zoom 40 and are fully there from 55
+    const MOON_ZOOM = 40;
+
     const dateFmt = new Intl.DateTimeFormat(dialog.dataset.lang, { day: 'numeric', month: 'long', year: 'numeric' });
 
     let time = Date.now();
@@ -148,6 +225,11 @@ const strings = {
     let frame = 0;
     let size = 0;
     let stars: [number, number, number][] = [];
+    // zoom + pan of the view (pan in CSS px, relative to the centre)
+    const MAX_ZOOM = 80;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
 
     // distance on screen: square-root scale (inner planets stay visible) or true (linear) distances
     const scale = (au: number) => {
@@ -158,8 +240,32 @@ const strings = {
     const toScreen = ([x, y]: [number, number]): [number, number] => {
       const r = Math.hypot(x, y);
       const s = r === 0 ? 0 : scale(r) / r;
-      return [size / 2 + x * s, size / 2 - y * s]; // view from ecliptic north: planets move anticlockwise
+      // view from ecliptic north (planets move anticlockwise), then zoom + pan
+      return [size / 2 + panX + x * s * zoom, size / 2 + panY - y * s * zoom];
     };
+
+    /** zoom by factor f, keeping the point (mx, my) of the canvas where it is */
+    function zoomAt(mx: number, my: number, f: number) {
+      const next = Math.min(MAX_ZOOM, Math.max(1, zoom * f));
+      f = next / zoom;
+      zoom = next;
+      const c = size / 2;
+      panX = mx - c - (mx - c - panX) * f;
+      panY = my - c - (my - c - panY) * f;
+      clampPan();
+      draw();
+    }
+    function clampPan() {
+      const limit = (size / 2) * (zoom - 1) + (zoom > 1 ? size / 4 : 0);
+      panX = Math.max(-limit, Math.min(limit, panX));
+      panY = Math.max(-limit, Math.min(limit, panY));
+    }
+    function resetView() {
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      draw();
+    }
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -197,31 +303,39 @@ const strings = {
       }
 
       // sun
-      const c = size / 2;
-      const sunR = linearBox.checked ? 3 : Math.max(6, size * 0.022);
-      const glow = ctx.createRadialGradient(c, c, 0, c, c, sunR * 4);
+      const [c, cy] = toScreen([0, 0]);
+      const sunR = (linearBox.checked ? 3 : Math.max(6, size * 0.022)) * Math.min(Math.sqrt(zoom), 4);
+      const glow = ctx.createRadialGradient(c, cy, 0, c, cy, sunR * 4);
       glow.addColorStop(0, 'rgba(255, 200, 110, 0.55)');
       glow.addColorStop(1, 'rgba(255, 200, 110, 0)');
       ctx.fillStyle = glow;
-      ctx.fillRect(c - sunR * 4, c - sunR * 4, sunR * 8, sunR * 8);
+      ctx.fillRect(c - sunR * 4, cy - sunR * 4, sunR * 8, sunR * 8);
       ctx.fillStyle = '#ffd27a';
       ctx.beginPath();
-      ctx.arc(c, c, sunR, 0, 2 * Math.PI);
+      ctx.arc(c, cy, sunR, 0, 2 * Math.PI);
       ctx.fill();
 
       // planets + labels
-      const zoom = Math.min(1.15, Math.max(0.75, size / 560));
-      ctx.font = `${Math.round(11 * Math.max(zoom, 0.9))}px -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`;
+      const moonAlpha = Math.min(1, Math.max(0, (zoom - MOON_ZOOM) / 15));
+      const k = Math.min(1.15, Math.max(0.75, size / 560)) * Math.min(Math.pow(zoom, 0.25), 2);
+      ctx.font = `${Math.round(11 * Math.max(Math.min(k, 1.15), 0.9))}px -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`;
       ctx.textBaseline = 'middle';
       for (let i = 0; i < count(); i++) {
         const [x, y] = toScreen(position(i, time));
         const look = LOOK[i];
-        const r = look.r * zoom;
+        const r = look.r * k;
+        const margin = moonAlpha > 0 ? 200 : 40;
+        if (x < -margin || y < -margin || x > size + margin || y > size + margin) continue; // outside the view
+        if (moonAlpha > 0) drawMoons(i, x, y, r);
         if (look.ring) {
           ctx.strokeStyle = 'rgba(230, 210, 154, 0.75)';
           ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.ellipse(x, y, r * 1.9, r * 0.7, -0.4, 0, 2 * Math.PI);
+          for (let a = 0; a <= 48; a++) {
+            const [rx, ry] = moonPoint(RING, x, y, r * 1.9, (a / 48) * 2 * Math.PI);
+            if (a === 0) ctx.moveTo(rx, ry);
+            else ctx.lineTo(rx, ry);
+          }
           ctx.stroke();
         }
         ctx.fillStyle = look.color;
@@ -230,7 +344,7 @@ const strings = {
         ctx.fill();
 
         // with true distances the inner planets crowd around the sun: only Earth keeps its label there
-        if (i !== EARTH && Math.hypot(x - c, y - c) < 40) continue;
+        if (i !== EARTH && Math.hypot(x - c, y - cy) < 40) continue;
         const label = i === EARTH ? `${strings.planets[i]} · ${strings.here}` : strings.planets[i];
         ctx.fillStyle = i === EARTH ? 'rgba(242, 237, 230, 0.95)' : 'rgba(242, 237, 230, 0.6)';
         const right = x < size - 90;
@@ -239,6 +353,36 @@ const strings = {
       }
 
       dateEl.textContent = dateFmt.format(time);
+    }
+
+    /** the moons of planet i around its screen position (x, y) */
+    function drawMoons(i: number, x: number, y: number, planetR: number) {
+      const alpha = Math.min(1, Math.max(0, (zoom - MOON_ZOOM) / 15));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `10px -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif`;
+      for (const m of MOONS) {
+        if (m.planet !== i) continue;
+        const d = moonDistance(m, planetR);
+        ctx.strokeStyle = 'rgba(242, 237, 230, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let a = 0; a <= 72; a++) {
+          const [ox, oy] = moonPoint(m, x, y, d, (a / 72) * 2 * Math.PI);
+          if (a === 0) ctx.moveTo(ox, oy);
+          else ctx.lineTo(ox, oy);
+        }
+        ctx.stroke();
+        const [mx, my] = moonPoint(m, x, y, d, moonAngle(m, time));
+        ctx.fillStyle = '#d9d2c8';
+        ctx.beginPath();
+        ctx.arc(mx, my, 2, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(242, 237, 230, 0.55)';
+        ctx.textAlign = 'left';
+        ctx.fillText(m.name, mx + 5, my);
+      }
+      ctx.restore();
     }
 
     // time-lapse: the selected span of time passes per second
@@ -260,6 +404,9 @@ const strings = {
 
     opener.addEventListener('click', () => {
       time = Date.now();
+      zoom = 1;
+      panX = 0;
+      panY = 0;
       dialog.showModal();
       observer.observe(canvas);
     });
@@ -281,6 +428,61 @@ const strings = {
     const note = dialog.querySelector<HTMLElement>('[data-solar-note]')!;
     const noteDefault = note.textContent;
     plutoBox.addEventListener('change', draw);
+
+    // zoom: mouse wheel / trackpad, pinch with two fingers, buttons; pan: drag; double click resets
+    canvas.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+        zoomAt(event.clientX - rect.left, event.clientY - rect.top, Math.exp(-delta * 0.002));
+      },
+      { passive: false },
+    );
+    const pointers = new Map<number, { x: number; y: number }>();
+    canvas.addEventListener('pointerdown', (event) => {
+      canvas.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      canvas.classList.add('dragging');
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      const prev = pointers.get(event.pointerId);
+      if (!prev) return;
+      const rect = canvas.getBoundingClientRect();
+      if (pointers.size === 1) {
+        panX += event.clientX - prev.x;
+        panY += event.clientY - prev.y;
+        clampPan();
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        draw();
+      } else if (pointers.size === 2) {
+        const other = [...pointers.entries()].find(([id]) => id !== event.pointerId)![1];
+        const before = Math.hypot(prev.x - other.x, prev.y - other.y);
+        const after = Math.hypot(event.clientX - other.x, event.clientY - other.y);
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        // pan with the midpoint, zoom with the distance between the fingers
+        panX += (event.clientX - prev.x) / 2;
+        panY += (event.clientY - prev.y) / 2;
+        const mx = (event.clientX + other.x) / 2 - rect.left;
+        const my = (event.clientY + other.y) / 2 - rect.top;
+        if (before > 0) zoomAt(mx, my, after / before);
+      }
+    });
+    const release = (event: PointerEvent) => {
+      pointers.delete(event.pointerId);
+      if (!pointers.size) canvas.classList.remove('dragging');
+    };
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('dblclick', resetView);
+    dialog.querySelectorAll<HTMLButtonElement>('[data-solar-zoom]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const action = button.dataset.solarZoom;
+        if (action === 'reset') resetView();
+        else zoomAt(size / 2, size / 2, action === 'in' ? 1.6 : 1 / 1.6);
+      }),
+    );
     linearBox.addEventListener('change', () => {
       note.textContent = linearBox.checked ? (note.dataset.linear ?? '') : noteDefault;
       draw();

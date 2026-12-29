@@ -1253,12 +1253,52 @@ html:not(.js) .theme-toggle {
   color: var(--accent);
 }
 
+.solar-stage {
+  position: relative;
+}
+
+.solar-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.solar-zoom button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 237, 230, 0.18);
+  background: rgba(23, 20, 17, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f2ede6;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.solar-zoom button:hover {
+  background: rgba(23, 20, 17, 0.8);
+}
+
 .solar-canvas {
+  touch-action: none; /* pinch and drag move the view, not the page */
+  cursor: grab;
   display: block;
   width: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-m);
   background: radial-gradient(circle at 50% 50%, #1d1830, #0d0b12 70%);
+}
+
+.solar-canvas.dragging {
+  cursor: grabbing;
 }
 
 .solar-controls {
