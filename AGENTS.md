@@ -60,7 +60,8 @@ src/
   assets/profile.webp        portrait in the "about me" section
   styles/global.css          the whole design system (tokens at the top)
   layouts/Base.astro         <html>, meta tags, nav, footer, scroll reveal
-  components/                HomePage, AppBlock, SupportPage, PhotosPage, Gallery, Nav, Footer, Icon
+  components/                HomePage, AppBlock, SupportPage, PhotosPage, Gallery, Nav, Footer, Icon,
+                             SolarSystem (easter egg, opened from the footer)
   pages/                     thin wrappers, one per language:
     index.astro              → /index.html          de/index.astro          → /de/index.html
     support-[app].astro      → /support-<slug>.html de/support-[app].astro  → /de/support-<slug>.html
@@ -223,6 +224,14 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
 - After go-live (Stefan): in App Store Connect switch the privacy policy URLs (see above); then `sbarth/docs` can go.
   In 2–4 weeks: check Search Console ("Leistung") and App Store search terms, then sharpen the support page texts.
 
+## Easter egg: solar system
+
+The footer link "Solar system" / "Sonnensystem" opens a `<dialog>` (`src/components/SolarSystem.astro`) with the
+eight planets at today's positions, drawn on a canvas. Positions come from JPL's Keplerian elements
+("Approximate Positions of the Planets", valid 1800–2050, error well below 1°), calculated in the browser.
+Orbital periods are real; distances use a square-root scale (checkbox: true distances); sizes are not to scale.
+Time-lapse only runs when the visitor presses the button. A checkbox "Pluto is a planet – Jerry" adds Pluto (and zooms out). The canvas is always dark ("space"), in both modes.
+
 ## Decision log
 
 - 2026-12-15: Astro instead of plain HTML: one data file per app, shared templates, image optimisation for photos.
@@ -248,3 +257,4 @@ Since 2026-12-15 (branch `redesign/glass`) **+ glass**: content sits on frosted,
 - 2026-12-15: Imprint page with Stefan's address, `noindex` and not in the sitemap, so it doesn't show up in search.
 - 2026-12-15: Went live. The old static site was removed from `sbarth/homepage`, Pages now deploys via GitHub Actions.
 - 2026-12-29: Parlito `appStoreUrl` switched from `/us/` to `/de/`: the app is only sold in DE, AT, CH, so the `/us/` page (and a link without a country code) shows "not found" in a browser. Lefty stays `/us/` (sold there, link works).
+- 2026-12-29: Easter egg: solar system with today's planet positions, opened from a footer link left of the imprint. Toggle "Pluto is a planet – Jerry" adds Pluto.

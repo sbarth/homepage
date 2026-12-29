@@ -1177,6 +1177,146 @@ html:not(.js) .theme-toggle {
   gap: 8px 22px;
 }
 
+/* footer link that opens the solar system easter egg (a button that looks like the links next to it) */
+.footer-solar {
+  font: inherit;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.footer-solar:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Solar system (easter egg, dialog opened from the footer)
+   The canvas is always "space": dark in both modes.
+   ========================================================================== */
+
+.solar {
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border-radius: var(--radius-l);
+  color: var(--text);
+  overflow: auto;
+}
+
+.solar::backdrop {
+  background: rgba(10, 8, 6, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.solar-inner {
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.solar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.solar-head h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.solar-date {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.solar-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.solar-close:hover {
+  color: var(--accent);
+}
+
+.solar-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-m);
+  background: radial-gradient(circle at 50% 50%, #1d1830, #0d0b12 70%);
+}
+
+.solar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 16px;
+}
+
+.solar-play {
+  cursor: pointer;
+  border: 0;
+}
+
+.solar-speed {
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+}
+
+.solar-today {
+  font-family: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.solar-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.solar-quote {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.solar-scale input {
+  accent-color: var(--accent);
+}
+
+.solar-note {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 /* ==========================================================================
    Privacy page (glass cards like the support pages)
    ========================================================================== */

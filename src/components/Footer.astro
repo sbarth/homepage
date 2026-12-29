@@ -1,6 +1,7 @@
 ---
 import { localePath, useTranslations, type Lang } from '../i18n/ui';
 import { site } from '../site';
+import SolarSystem from './SolarSystem.astro';
 
 interface Props {
   lang: Lang;
@@ -15,9 +16,11 @@ const year = new Date().getFullYear();
   <div class="container">
     <span>© {year} {site.title} — {t('footer.role')}</span>
     <span class="footer-links">
+      <button type="button" class="footer-solar" data-solar-open aria-haspopup="dialog">{t('footer.solar')}</button>
       <a href={localePath(lang, '/imprint.html')}>{t('footer.imprint')}</a>
       <a href={localePath(lang, '/privacy.html')}>{t('footer.privacy')}</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </span>
   </div>
+  <SolarSystem lang={lang} />
 </footer>
